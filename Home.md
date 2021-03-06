@@ -1,1 +1,5 @@
-Welcome to the ridesheet wiki!
+Welcome to the RideSheet wiki!
+
+## Documentation
+
+* [API Reference](API-Reference)
