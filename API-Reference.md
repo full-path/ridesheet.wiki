@@ -46,3 +46,41 @@ Unless otherwise noted, all requests to the API must include at least these four
 * Each request should use a new nonce that is unique for the provider. Once a nonce has been sent, it should not be used again for at least 30 days. The current API does not enforce this, but future versions may do so.
 * All timestamps will be compared in UTC, so adapters can send their timestamps in local time. The API will allow timestamps within a certain window of time to account for network latency and minor time discrepancies between servers.
 
+### Example
+Given a provider exists with an api_key of `foo` and a private_key of `bar`,
+And the nonce `baz` is unique to the provider,
+And the current local timestamp is `2020-12-05T13:14:00-0800`,
+And an implementation of the HMAC generator has been written in Google Apps Script as:
+```javascript
+function generateHmacHexString(secret, nonce, timestamp, params) {
+  try {
+    let orderedParams = {}
+    Object.keys(params).sort().forEach(key => {
+      orderedParams[key] = params[key]
+    })
+    const value = [nonce, timestamp, JSON.stringify(orderedParams)].join(':')
+    const sigAsByteArray = Utilities.computeHmacSignature(Utilities.MacAlgorithm.HMAC_SHA_256, value, secret)
+    return byteArrayToHexString(sigAsByteArray)
+  } catch(e) { console.log(e) }
+}
+
+function byteArrayToHexString(bytes) {
+  try {
+    return bytes.map(byte => {
+      return ("0" + (byte & 0xFF).toString(16)).slice(-2)
+    }).join('')
+  } catch(e) { console.log(e) }
+}
+end
+```
+When an HTTP GET request is made to an API endpoint,
+and the endpoint requires the additional parameters `abc=123&def=456`,
+Then the `generateHmacHexString` method would be called as:
+```javascript
+generateHmacHexString("bar", "baz", new Date("2020-12-05T13:14:00-0800"), {"abc":"123", "def":"456"})
+```
+And the method would return `69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f`,
+And the complete query string of the request would appear as follows:
+```
+abc=123&def=456&api_key=foo&hmac_digest=40320c5ac71b39168ee44b47f1ed6c9a8315e434&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
+
