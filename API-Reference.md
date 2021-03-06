@@ -96,3 +96,9 @@ The API is expected to evolve over time. In order to ensure that existing adapte
 
 **The current version of the API is v1.** The parameter `version` is required for all API calls, e.g. `?[...]&version=v1`
 
+### Path Parameters
+
+### HTTP Methods
+The API follows REST conventions as explained at [https://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs](https://en.wikipedia.org/wiki/Representational_state_transfer#RESTful_web_APIs). Some API endpoints will share the same URI but use a different HTTP/1.1 request method (see [http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html](http://www.w3.org/Protocols/rfc2616/rfc2616-sec9.html)). For example, a `GET` request may return a list of all trip tickets, whereas `POST` request may be used to create a new trip ticket. Each type of request will specify the appropriate method to use.
+
+
