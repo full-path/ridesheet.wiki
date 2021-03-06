@@ -48,9 +48,9 @@ Unless otherwise noted, all requests to the API must include at least these four
 
 ### Example
 Given a provider exists with an api_key of `foo` and a private_key of `bar`,
-And the nonce `baz` is unique to the provider,
-And the current local timestamp is `2020-12-05T13:14:00-0800`,
-And an implementation of the HMAC generator has been written in Google Apps Script as:
+and the nonce `baz` is unique to the provider,
+and the current local timestamp is `2020-12-05T13:14:00-0800`,
+and an implementation of the HMAC generator has been written in Google Apps Script as:
 ```javascript
 function generateHmacHexString(secret, nonce, timestamp, params) {
   try {
@@ -74,12 +74,12 @@ function byteArrayToHexString(bytes) {
 ```
 When an HTTP GET request is made to an API endpoint,
 and the endpoint requires the additional parameters `abc=123&def=456`,
-Then the `generateHmacHexString` method would be called as:
+then the `generateHmacHexString` method would be called as:
 ```javascript
 generateHmacHexString("bar", "baz", new Date("2020-12-05T13:14:00-0800"), {"abc":"123", "def":"456"})
 ```
-And the method would return `69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f`,
-And the complete query string of the request would appear as follows:
+and the method would return `69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f`,
+and the complete query string of the request would appear as follows:
 ```
 abc=123&def=456&api_key=foo&signature=69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
 
