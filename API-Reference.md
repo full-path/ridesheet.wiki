@@ -83,3 +83,15 @@ and the complete query string of the request would appear as follows:
 ```
 abc=123&def=456&api_key=foo&signature=69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
 
+## Parameters
+### Parameter Format
+Since the API will interpret all received parameters as strings, and since the datatypes of the parameters you pass into the HMAC digest generator may affect the output, it is important that you specify all parameter values as strings when passing them into the digest generator. Example: `generateHmacHexString(..., {id: "1"})`
+
+## URI Conventions
+Google Workspace maintains tight control over URIs. Therefore all elements of the API must be conveyed through the query string.
+
+### API Endpoint Version Control
+The API is expected to evolve over time. In order to ensure that existing adapters do not break when new versions of the API are released, the API will be written in such a way as to provide versioned endpoints. Adapters should provide a way to specify which API version it will be making requests to. Older versions of the API will be supported for a specific amount of time in order to allow adapters to be upgraded. (This will also allow for adapters to be pointed at testing endpoints.)
+
+**The current version of the API is v1.** The parameter `version` is required for all API calls, e.g. `?[...]&version=v1`
+
