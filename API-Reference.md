@@ -71,7 +71,6 @@ function byteArrayToHexString(bytes) {
     }).join('')
   } catch(e) { console.log(e) }
 }
-end
 ```
 When an HTTP GET request is made to an API endpoint,
 and the endpoint requires the additional parameters `abc=123&def=456`,
@@ -82,5 +81,5 @@ generateHmacHexString("bar", "baz", new Date("2020-12-05T13:14:00-0800"), {"abc"
 And the method would return `69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f`,
 And the complete query string of the request would appear as follows:
 ```
-abc=123&def=456&api_key=foo&hmac_digest=40320c5ac71b39168ee44b47f1ed6c9a8315e434&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
+abc=123&def=456&api_key=foo&signature=69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
 
