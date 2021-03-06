@@ -82,6 +82,7 @@ and the method would return `69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173
 and the complete query string of the request would appear as follows:
 ```
 abc=123&def=456&api_key=foo&signature=69f702d37434ab658e5d80b7228ba08fbcbba1f8124cf6a7173216ccfcb58f0f&nonce=baz&timestamp=2020-12-05T13%3A14%3A00-08%3A00
+```
 
 ## Parameters
 ### Parameter Format
