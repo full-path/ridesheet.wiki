@@ -94,7 +94,7 @@ Google Workspace maintains tight control over URIs. Therefore all elements of th
 ### API Endpoint Version Control
 The API is expected to evolve over time. In order to ensure that existing adapters do not break when new versions of the API are released, the API will be written in such a way as to provide versioned endpoints. Adapters should provide a way to specify which API version it will be making requests to. Older versions of the API will be supported for a specific amount of time in order to allow adapters to be upgraded. (This will also allow for adapters to be pointed at testing endpoints.)
 
-**The current version of the API is v1.** The parameter `version` is required for all API calls, e.g. `?[...]&version=v1`
+**The current version of the API is v1.** The parameter `version` is a required query string parameter for all API calls, e.g. `?[...]&version=v1`
 
 ### Path Parameters
 
