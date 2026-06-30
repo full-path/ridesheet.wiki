@@ -1,5 +1,3 @@
-# Development Flow
-
 This page describes the basic development workflow for contributing to the project.
 
 ## 1. Create an Issue for All Work
